@@ -1,0 +1,46 @@
+[
+  {
+    "check": "BOLA",
+    "endpoint": "GET /books/v1/{book_title}",
+    "path": "/books/v1/alice-book",
+    "owner": "alice",
+    "attacker": "bob",
+    "owner_status": 200,
+    "attacker_status": 200,
+    "verdict": "confirmed",
+    "attacker_body_preview": "{\"book_title\": \"alice-book\", \"owner\": \"alice\", \"secret\": \"alice-secret\"}"
+  },
+  {
+    "check": "BOLA",
+    "endpoint": "GET /books/v1/{book_title}",
+    "path": "/books/v1/alice-book",
+    "owner": "alice",
+    "attacker": "anonymous",
+    "owner_status": 200,
+    "attacker_status": 401,
+    "verdict": "not_vulnerable",
+    "attacker_body_preview": "{\n  \"detail\": \"No authorization token provided\",\n  \"status\": 401,\n  \"title\": \"Unauthorized\",\n  \"type\": \"about:blank\"\n}\n"
+  },
+  {
+    "check": "BOLA",
+    "endpoint": "GET /books/v1/{book_title}",
+    "path": "/books/v1/bob-book",
+    "owner": "bob",
+    "attacker": "alice",
+    "owner_status": 200,
+    "attacker_status": 200,
+    "verdict": "confirmed",
+    "attacker_body_preview": "{\"book_title\": \"bob-book\", \"owner\": \"bob\", \"secret\": \"bob-secret\"}"
+  },
+  {
+    "check": "BOLA",
+    "endpoint": "GET /books/v1/{book_title}",
+    "path": "/books/v1/bob-book",
+    "owner": "bob",
+    "attacker": "anonymous",
+    "owner_status": 200,
+    "attacker_status": 401,
+    "verdict": "not_vulnerable",
+    "attacker_body_preview": "{\n  \"detail\": \"No authorization token provided\",\n  \"status\": 401,\n  \"title\": \"Unauthorized\",\n  \"type\": \"about:blank\"\n}\n"
+  }
+]
