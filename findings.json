@@ -42,5 +42,49 @@
     "attacker_status": 401,
     "verdict": "not_vulnerable",
     "attacker_body_preview": "{\n  \"detail\": \"No authorization token provided\",\n  \"status\": 401,\n  \"title\": \"Unauthorized\",\n  \"type\": \"about:blank\"\n}\n"
+  },
+  {
+    "check": "BFLA",
+    "endpoint": "GET /users/v1/_debug",
+    "path": "/users/v1/_debug",
+    "owner": "admin",
+    "attacker": "alice",
+    "owner_status": 200,
+    "attacker_status": 200,
+    "verdict": "confirmed",
+    "attacker_body_preview": "{\n  \"users\": [\n    {\n      \"admin\": false,\n      \"email\": \"mail1@mail.com\",\n      \"password\": \"pass1\",\n      \"username\": \"name1\"\n    },\n    {\n      \"admin\": false,\n      \"email\": \"mail2@mail.com\",\n   "
+  },
+  {
+    "check": "BFLA",
+    "endpoint": "GET /users/v1/_debug",
+    "path": "/users/v1/_debug",
+    "owner": "admin",
+    "attacker": "bob",
+    "owner_status": 200,
+    "attacker_status": 200,
+    "verdict": "confirmed",
+    "attacker_body_preview": "{\n  \"users\": [\n    {\n      \"admin\": false,\n      \"email\": \"mail1@mail.com\",\n      \"password\": \"pass1\",\n      \"username\": \"name1\"\n    },\n    {\n      \"admin\": false,\n      \"email\": \"mail2@mail.com\",\n   "
+  },
+  {
+    "check": "MISSING_AUTH",
+    "endpoint": "GET /users/v1/_debug",
+    "path": "/users/v1/_debug",
+    "owner": "admin",
+    "attacker": "anonymous",
+    "owner_status": 200,
+    "attacker_status": 200,
+    "verdict": "confirmed",
+    "attacker_body_preview": "{\n  \"users\": [\n    {\n      \"admin\": false,\n      \"email\": \"mail1@mail.com\",\n      \"password\": \"pass1\",\n      \"username\": \"name1\"\n    },\n    {\n      \"admin\": false,\n      \"email\": \"mail2@mail.com\",\n   "
+  },
+  {
+    "check": "MISSING_AUTH",
+    "endpoint": "GET /users/v1/_debug",
+    "path": "/users/v1/_debug",
+    "owner": "admin",
+    "attacker": "fake-token",
+    "owner_status": 200,
+    "attacker_status": 200,
+    "verdict": "confirmed",
+    "attacker_body_preview": "{\n  \"users\": [\n    {\n      \"admin\": false,\n      \"email\": \"mail1@mail.com\",\n      \"password\": \"pass1\",\n      \"username\": \"name1\"\n    },\n    {\n      \"admin\": false,\n      \"email\": \"mail2@mail.com\",\n   "
   }
 ]

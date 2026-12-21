@@ -8,7 +8,12 @@ roles: [user, admin]
 identities:
   alice: {role: user, token_env: APIGUARD_ALICE_TOKEN, owns: {book_title: [alice-book]}}
   bob:   {role: user, token_env: APIGUARD_BOB_TOKEN,   owns: {book_title: [bob-book]}}
+  admin: {role: admin, token_env: APIGUARD_ADMIN_TOKEN}
 rules:
   - endpoint: GET /books/v1/{book_title}
     access: owner_only
     owner_field: owner
+    allowed_roles: [admin]
+  - endpoint: GET /users/v1/_debug
+    access: roles
+    allowed_roles: [admin]

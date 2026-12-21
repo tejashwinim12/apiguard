@@ -24,3 +24,17 @@ def bola_verdict(owner_status: int, owner_body: Any,
         return "likely"
 
     return "needs_review"
+
+
+
+def access_verdict(baseline_status: int, baseline_body: Any,
+                   attacker_status: int, attacker_body: Any) -> Verdict:
+    """For admin-only or login-only endpoints: did the wrong caller get in?"""
+    if attacker_status in (401, 403, 404):
+        return "not_vulnerable"
+    if attacker_status != 200:
+        return "needs_review"
+    # Same data the authorized user gets = proof.
+    if baseline_status == 200 and attacker_body == baseline_body:
+        return "confirmed"
+    return "likely"
