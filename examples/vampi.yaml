@@ -1,0 +1,14 @@
+target:
+  base_url: http://localhost:5000
+  allowed_hosts: [localhost, 127.0.0.1]
+safety:
+  allow_methods: [GET]
+  rate_limit_rps: 5
+roles: [user, admin]
+identities:
+  alice: {role: user, token_env: APIGUARD_ALICE_TOKEN, owns: {book_title: [alice-book]}}
+  bob:   {role: user, token_env: APIGUARD_BOB_TOKEN,   owns: {book_title: [bob-book]}}
+rules:
+  - endpoint: GET /books/v1/{book_title}
+    access: owner_only
+    owner_field: owner
