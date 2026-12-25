@@ -43,6 +43,18 @@ The BOLA finding matches the one I found manually in Burp Suite: **0 false posit
 
 Tests use a fake **vulnerable** server and a fake **fixed** server, which proves the tool reports nothing when access control works.
 
+## Comparison with Burp Autorize (VAmPI, local lab)
+| Check | APIGuard | Autorize |
+|---|---|---|
+| Bob reads Alice's book | Confirmed | Bypassed |
+| Alice's book with no token | Not vulnerable | Enforced |
+| `_debug` as a normal user | Confirmed | Bypassed |
+| `_debug` with no token | Confirmed | Bypassed |
+| `_debug` with a fake token | Confirmed | Not tested |
+| Public book list `GET /books/v1` | Not tested (no rule for it) | Bypassed (false positive) |
+
+Both tools found the same two vulnerable endpoints. Autorize needs less setup and tests any request sent through Burp, but a person must judge which results are real bugs. APIGuard checks written access rules, but it only tests endpoints listed in its config. This is a small test on one practice API, so it does not show that either tool is better overall.
+
 ## Limitations (honest)
 - Tested only on VAmPI so far. crAPI is next.
 - Endpoints with more than one path parameter are skipped.
