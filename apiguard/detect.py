@@ -9,7 +9,9 @@ def bola_verdict(owner_status: int, owner_body: Any,
                  owner_field: str, owner_name: str) -> Verdict:
     # 1. The server blocked the attacker.
     if attacker_status in (401, 403, 404):
-        return "not_vulnerable"
+        if owner_status == 200:
+            return "not_vulnerable"
+        return "needs_review"
 
     # 2. Anything other than two 200s needs a human.
     if attacker_status != 200 or owner_status != 200:
@@ -31,7 +33,9 @@ def access_verdict(baseline_status: int, baseline_body: Any,
                    attacker_status: int, attacker_body: Any) -> Verdict:
     """For admin-only or login-only endpoints: did the wrong caller get in?"""
     if attacker_status in (401, 403, 404):
-        return "not_vulnerable"
+        if baseline_status == 200:
+            return "not_vulnerable"
+        return "needs_review"
     if attacker_status != 200:
         return "needs_review"
     # Same data the authorized user gets = proof.
