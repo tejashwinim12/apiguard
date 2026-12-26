@@ -1,0 +1,23 @@
+target:
+  base_url: http://localhost:8888
+  allowed_hosts: [localhost, 127.0.0.1]
+safety:
+  allow_methods: [GET]
+  rate_limit_rps: 5
+roles: [user, admin]
+identities:
+  Alice:
+    role: user
+    token_env: APIGUARD_ALICE_TOKEN
+    owns:
+      carId: [52ebef6f-5e6c-4b9b-849e-d4ff225e6aca]
+  Bob:
+    role: user
+    token_env: APIGUARD_BOB_TOKEN
+    owns:
+      carId: [31397fbd-ddde-42a6-9dfa-40fbbd20ba5b]
+rules:
+  - endpoint: GET /identity/api/v2/vehicle/{carId}/location
+    access: owner_only
+    owner_field: fullName
+    allowed_roles: [admin]
