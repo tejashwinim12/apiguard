@@ -74,3 +74,14 @@ Python 3.11+, httpx, Pydantic, PyYAML, Typer, pytest, Docker and GitHub Actions.
 
 ## Legal
 Only use this against systems you own or have written permission to test.
+
+## Results on crAPI (local lab)
+Target: OWASP crAPI, vehicle location endpoint `GET /identity/api/v2/vehicle/{carId}/location`.
+
+| Finding | Manual (Burp Repeater) | APIGuard |
+|---|---|---|
+| Bob reads Alice's car location + email | Confirmed (200, fullName: Alice) | Confirmed |
+| Alice reads Bob's car location | Confirmed (200) | Confirmed |
+| Car location with no token | Blocked (401) | Not vulnerable |
+
+A normal user can read any other user's live GPS location and email by swapping the car's UUID while keeping their own token (OWASP API1: BOLA). The UUID is not a secret — crAPI's community features can leak it. APIGuard flags the same two cases from its access rules, and correctly marks the anonymous request as safe.
